@@ -5,6 +5,7 @@ import '../../providers/providers.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../dashboard/dashboard_screen.dart';
 import 'login_screen.dart';
+import '../../models/signup_request_model.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
@@ -35,15 +36,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    ref
-        .read(authViewModelProvider.notifier)
-        .signup(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-          firstName: _firstNameController.text.trim(),
-          lastName: _lastNameController.text.trim(),
-          phoneNumber: _phoneController.text.trim(),
-        );
+
+    final request = SignupRequestModel(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+      firstName: _firstNameController.text.trim(),
+      lastName: _lastNameController.text.trim(),
+      phoneNumber: _phoneController.text
+          .trim(), // Check if model uses 'phone' or 'phoneNumber'
+    );
+
+    ref.read(authViewModelProvider.notifier).signup(request);
   }
 
   @override
