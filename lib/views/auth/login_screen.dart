@@ -77,7 +77,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 CustomTextField(
                   controller: _emailController,
                   label: 'Email',
-                  hint: 'you@example.com',
+                  hint: 'eto@example.com',
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: const Icon(Icons.email_outlined),
                   validator: (value) {
