@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../models/signup_request_model.dart';
 import '../../providers/providers.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -35,13 +36,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    ref.read(authViewModelProvider.notifier).signup(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-          firstName: _firstNameController.text.trim(),
-          lastName: _lastNameController.text.trim(),
-          phoneNumber: _phoneController.text.trim(),
-        );
+
+    final request = SignupRequestModel(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+      firstName: _firstNameController.text.trim(),
+      lastName: _lastNameController.text.trim(),
+      phoneNumber: _phoneController.text.trim(),
+    );
+
+    ref.read(authViewModelProvider.notifier).signup(request);
   }
 
   @override
@@ -88,7 +92,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       child: CustomTextField(
                         controller: _firstNameController,
                         label: 'First Name',
-                        hint: 'Eto',
+                        hint: 'John',
                         validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
                       ),
                     ),
@@ -97,7 +101,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       child: CustomTextField(
                         controller: _lastNameController,
                         label: 'Last Name',
-                        hint: 'David',
+                        hint: 'Doe',
                         validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
                       ),
                     ),
@@ -107,7 +111,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 CustomTextField(
                   controller: _emailController,
                   label: 'Email',
-                  hint: 'eto@example.com',
+                  hint: 'eto@david.com',
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: const Icon(Icons.email_outlined),
                   validator: (value) {
@@ -120,7 +124,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 CustomTextField(
                   controller: _phoneController,
                   label: 'Phone Number',
-                  hint: '+2348039907187',
+                  hint: '+2348041941900',
                   keyboardType: TextInputType.phone,
                   prefixIcon: const Icon(Icons.phone_outlined),
                   validator: (v) => (v == null || v.isEmpty) ? 'Phone number is required' : null,

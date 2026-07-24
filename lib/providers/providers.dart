@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-// import 'package:flutter_riverpod/legacy.dart' show StateNotifierProvider;
 
 import '../data/repositories/auth_repository.dart';
 import '../data/repositories/menu_repository.dart';
@@ -7,8 +6,6 @@ import '../models/menu_item_model.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/menu_viewmodel.dart';
 
-
-/// Assignment from Mr Eto: Swap the Fake* implementation for a real one here and nothing else
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return FakeAuthRepository();

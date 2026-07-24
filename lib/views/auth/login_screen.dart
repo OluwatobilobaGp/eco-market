@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../models/login_request_model.dart';
 import '../../providers/providers.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../dashboard/dashboard_screen.dart';
@@ -29,10 +30,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    ref.read(authViewModelProvider.notifier).login(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
+
+    final request = LoginRequestModel(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+
+    ref.read(authViewModelProvider.notifier).login(request);
   }
 
   @override
@@ -77,7 +81,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 CustomTextField(
                   controller: _emailController,
                   label: 'Email',
-                  hint: 'eto@example.com',
+                  hint: 'eto@david.com',
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: const Icon(Icons.email_outlined),
                   validator: (value) {

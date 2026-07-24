@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/repositories/auth_repository.dart';
+import '../models/login_request_model.dart';
+import '../models/signup_request_model.dart';
 import '../models/user_model.dart';
 
 enum AuthStatus { initial, loading, authenticated, error }
@@ -34,18 +36,18 @@ class AuthState {
   }
 }
 
-/// Handles all authentication business logic. The View only calls methods
-/// on this class and reacts to [AuthState] changes - it never talks to the
-/// repository directly.
+/// Handles all authentication business logic. The View only builds a
+/// [LoginRequestModel] / [SignupRequestModel] from form input and calls
+/// these methods - it never talks to the repository directly.
 class AuthViewModel extends StateNotifier<AuthState> {
   final AuthRepository _authRepository;
 
   AuthViewModel(this._authRepository) : super(AuthState.initial());
 
-  Future<void> login({required String email, required String password}) async {
+  Future<void> login(LoginRequestModel request) async {
     state = state.copyWith(status: AuthStatus.loading);
     try {
-      final user = await _authRepository.login(email: email, password: password);
+      final user = await _authRepository.login(request);
       state = state.copyWith(status: AuthStatus.authenticated, user: user);
     } catch (e) {
       state = state.copyWith(
@@ -55,22 +57,10 @@ class AuthViewModel extends StateNotifier<AuthState> {
     }
   }
 
-  Future<void> signup({
-    required String email,
-    required String password,
-    required String firstName,
-    required String lastName,
-    required String phoneNumber,
-  }) async {
+  Future<void> signup(SignupRequestModel request) async {
     state = state.copyWith(status: AuthStatus.loading);
     try {
-      final user = await _authRepository.signup(
-        email: email,
-        password: password,
-        firstName: firstName,
-        lastName: lastName,
-        phoneNumber: phoneNumber,
-      );
+      final user = await _authRepository.signup(request);
       state = state.copyWith(status: AuthStatus.authenticated, user: user);
     } catch (e) {
       state = state.copyWith(
